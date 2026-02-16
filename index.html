@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Caixa Fácil. Apenas Conversa.</title>
+<meta name="description" content="Controle financeiro via WhatsApp. Registre gastos naturalmente e receba clareza financeira automática."/>
+
+<style>
+/* =====================
+   DESIGN SYSTEM
+===================== */
+:root{
+  --bg:#0b0d12;
+  --surface:#121622;
+  --text:#e6e8ee;
+  --muted:#9aa3b2;
+  --line:rgba(255,255,255,.08);
+  --primary:#22c55e;
+  --accent:#3b82f6;
+  --shadow:0 20px 60px rgba(0,0,0,.5);
+  --radius:18px;
+  --max:1200px;
+}
+
+[data-theme="light"]{
+  --bg:#f6f7fb;
+  --surface:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --line:rgba(0,0,0,.08);
+  --shadow:0 20px 50px rgba(15,23,42,.12);
+}
+
+/* =====================
+   BASE
+===================== */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+.container{
+  max-width:var(--max);
+  margin:auto;
+  padding:0 24px;
+}
+
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+
+/* =====================
+   NAVBAR
+===================== */
+.nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  backdrop-filter: blur(12px);
+  background:linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0));
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 0;
+}
+.brand{
+  font-weight:800;
+  letter-spacing:.3px;
+}
+.nav-actions{
+  display:flex;
+  gap:10px;
+}
+
+/* =====================
+   BUTTONS
+===================== */
+.btn{
+  padding:12px 18px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  font-weight:600;
+  cursor:pointer;
+}
+.btn.primary{
+  background:linear-gradient(135deg,var(--primary),#4ade80);
+  border:none;
+  color:#052e16;
+}
+.btn:hover{transform:translateY(-1px)}
+
+/* =====================
+   HERO
+===================== */
+.hero{
+  position:relative;
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:48px;
+  padding:120px 0;
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(2.6rem,4vw,4rem);
+  line-height:1.05;
+  margin:0 0 16px;
+}
+.hero p{
+  font-size:1.15rem;
+  color:var(--muted);
+}
+.hero-cta{
+  display:flex;
+  gap:12px;
+  margin-top:28px;
+}
+
+/* =====================
+   MOCK WHATSAPP
+===================== */
+.mock{
+  background:linear-gradient(180deg,#0f172a,#020617);
+  border-radius:28px;
+  box-shadow:var(--shadow);
+  padding:22px;
+  border:1px solid var(--line);
+}
+.phone{
+  background:#0b1220;
+  border-radius:22px;
+  padding:16px;
+}
+.bubble{
+  max-width:85%;
+  padding:12px 14px;
+  border-radius:16px;
+  margin-bottom:10px;
+  font-size:.95rem;
+}
+.user{
+  background:#1f2937;
+  margin-left:auto;
+}
+.bot{
+  background:#052e16;
+  color:#d1fae5;
+}
+
+/* =====================
+   SECTIONS
+===================== */
+.section{
+  padding:100px 0;
+}
+.section h2{
+  font-size:2rem;
+  margin-bottom:14px;
+}
+.section p{
+  color:var(--muted);
+  max-width:720px;
+}
+
+.grid{
+  display:grid;
+  gap:24px;
+  margin-top:36px;
+}
+.grid.cols-3{
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+
+/* =====================
+   CTA FINAL
+===================== */
+.final{
+  text-align:center;
+  padding:120px 0;
+  background:linear-gradient(180deg,transparent,rgba(34,197,94,.08));
+}
+.final h2{
+  font-size:2.4rem;
+  margin-bottom:16px;
+}
+
+/* =====================
+   FOOTER
+===================== */
+footer{
+  border-top:1px solid var(--line);
+  padding:36px 0;
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+echo "# CaixaFacil" >> README.md
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/KaioBorgesDev/CaixaFacil.git
+git push -u origin main
+
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="container nav-inner">
+    <div class="brand">Caixa Fácil</div>
+    <div class="nav-actions">
+      <button class="btn" id="theme">Tema</button>
+      <button class="btn primary">Entrar na lista</button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Controle financeiro<br/>sem aplicativos.<br/>Apenas conversa.</h1>
+      <p>Registre gastos naturalmente pelo WhatsApp e receba resumos automáticos, alertas inteligentes e clareza financeira contínua.</p>
+      <div class="hero-cta">
+        <button class="btn primary">Começar pelo WhatsApp</button>
+        <button class="btn">Acesso antecipado</button>
+      </div>
+    </div>
+
+    <div class="mock">
+      <div class="phone">
+        <div class="bubble user">Gastei 42 reais no almoço.</div>
+        <div class="bubble bot">Registrado. Categoria: Alimentação.</div>
+        <div class="bubble bot">Resumo do dia atualizado.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEMA -->
+<section class="section container">
+  <h2>A fadiga dos aplicativos financeiros</h2>
+  <p>O problema nunca foi disciplina. Foi fricção. Interfaces excessivas, cadastros, categorias manuais e abandono silencioso após poucas semanas.</p>
+
+  <div class="grid cols-3">
+    <div class="card">Interfaces confusas</div>
+    <div class="card">Logins constantes</div>
+    <div class="card">Notificações invasivas</div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section class="section container">
+  <h2>Eliminar a interface</h2>
+  <p>O sistema colapsa a distância entre pensar e registrar. A interface não é um app. É o diálogo.</p>
+</section>
+
+<!-- WHATSAPP -->
+<section class="section container">
+  <h2>O valor da onipresença</h2>
+  <div class="grid cols-3">
+    <div class="card">Zero curva de aprendizado</div>
+    <div class="card">Inserido no fluxo real</div>
+    <div class="card">Sem downloads</div>
+  </div>
+</section>
+
+<!-- CONFIANÇA -->
+<section class="section container">
+  <h2>Construído do jeito certo</h2>
+  <div class="grid cols-3">
+    <div class="card">Dados estruturados desde a origem</div>
+    <div class="card">Isolamento rigoroso entre usuários</div>
+    <div class="card">Evolução sem ruptura</div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <div class="container">
+    <h2>Organização financeira não deveria exigir esforço.</h2>
+    <p>Apenas intenção.</p>
+    <button class="btn primary">Quero controlar meus gastos pelo WhatsApp</button>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 — Controle financeiro por conversa.
+  </div>
+</footer>
+
+<script>
+document.getElementById("theme").onclick = ()=>{
+  document.documentElement.setAttribute(
+    "data-theme",
+    document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"
+  );
+};
+</script>
+
+</body>
+</html>
